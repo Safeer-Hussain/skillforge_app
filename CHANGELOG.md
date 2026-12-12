@@ -5,6 +5,23 @@ All notable changes to the SkillForge platform are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.0.2+3] - 2026-12-12
+
+### Added
+- **System Design Capacity & QPS Back-of-the-Envelope Calculator (Sprint 4)**:
+  - Interactive sizing calculator estimating average and peak write/read QPS from DAU, daily writes per user, read-to-write ratio, and burst multipliers.
+  - Real-time network ingress and egress bandwidth (GB/s & MB/s) computation based on payload sizing.
+  - Storage projection engine estimating daily ingestion, multi-year replicated storage, and 80/20 rule hot cache RAM footprint.
+  - Automated infrastructure fleet sizing recommending compute nodes (with 25% failover headroom), 64 GB Redis cache shards, and 10 TB storage shards.
+  - Edge-to-edge `fl_chart` traffic growth curve modeling 0.25x to 8x DAU scaling horizons.
+  - Offline-first SQLite persistence (`capacity_scenarios` table) with 5 pre-seeded architecture presets and custom scenario saving/deletion.
+  - One-tap Markdown architecture sizing brief export to clipboard and adaptive 360dp landscape dual-pane layout.
+
+### Changed
+- Incremented platform version to `1.0.2+3` and synchronized in-app build constants.
+
+---
+
 ## [1.0.1+2] - 2026-11-18
 
 ### Added

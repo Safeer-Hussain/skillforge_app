@@ -12,6 +12,7 @@ import 'data/repositories/cohort_repository.dart';
 import 'data/repositories/mentor_repository.dart';
 import 'data/repositories/study_activity_repository.dart';
 import 'data/repositories/regex_json_repository.dart';
+import 'data/repositories/capacity_repository.dart';
 
 final sl = GetIt.instance;
 
@@ -67,5 +68,9 @@ Future<void> initInjection() async {
 
   sl.registerLazySingleton<RegexJsonRepository>(
     () => RegexJsonRepository(database: sl()),
+  );
+
+  sl.registerLazySingleton<CapacityRepository>(
+    () => CapacityRepository(database: sl()),
   );
 }

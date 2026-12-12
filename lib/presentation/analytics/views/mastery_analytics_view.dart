@@ -2,10 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:fl_chart/fl_chart.dart';
 
+import '../../../core/constants/app_constants.dart';
 import '../../../core/theme/theme_cubit.dart';
 import '../../settings/widgets/recruiter_debug_drawer.dart';
 import '../../complexity/views/complexity_visualizer_view.dart';
 import '../../heatmap/views/study_heatmap_view.dart';
+import '../../capacity/views/capacity_calculator_view.dart';
 import '../../../injection.dart';
 import '../../../data/datasources/preferences_service.dart';
 import '../../../core/utils/app_feedback.dart';
@@ -29,6 +31,8 @@ class MasteryAnalyticsView extends StatelessWidget {
         toolbarHeight: isLandscape ? 36 : 48,
         title: Text(
           'Mastery Analytics & Telemetry',
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
           style: TextStyle(
             fontSize: isLandscape ? 13 : 16,
             fontWeight: FontWeight.bold,
@@ -36,6 +40,21 @@ class MasteryAnalyticsView extends StatelessWidget {
           ),
         ),
         actions: [
+          IconButton(
+            tooltip: 'System Capacity & QPS Planner',
+            icon: Icon(
+              Icons.calculate_outlined,
+              size: isLandscape ? 18 : 20,
+              color: cs.primary,
+            ),
+            onPressed: () {
+              Navigator.of(context).push(
+                MaterialPageRoute(
+                  builder: (_) => const CapacityCalculatorView(),
+                ),
+              );
+            },
+          ),
           IconButton(
             tooltip: 'Study Activity Heatmap',
             icon: Icon(
@@ -250,6 +269,67 @@ class MasteryAnalyticsView extends StatelessWidget {
                           ),
                           Text(
                             'Interactive GitHub-style contribution matrix with 4 levels of emerald intensity',
+                            style: TextStyle(
+                              fontSize: 11,
+                              color: cs.onSurfaceVariant,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                    Icon(Icons.arrow_forward_ios, size: 14, color: cs.primary),
+                  ],
+                ),
+              ),
+            ),
+            const SizedBox(height: 10),
+
+            // System Design Capacity & QPS Calculator Banner (Sprint 4)
+            InkWell(
+              borderRadius: BorderRadius.circular(12),
+              onTap: () {
+                Navigator.of(context).push(
+                  MaterialPageRoute(
+                    builder: (_) => const CapacityCalculatorView(),
+                  ),
+                );
+              },
+              child: Container(
+                padding: const EdgeInsets.all(12),
+                decoration: BoxDecoration(
+                  color: cs.surfaceContainer,
+                  borderRadius: BorderRadius.circular(12),
+                  border: Border.all(color: cs.primary.withValues(alpha: 0.5)),
+                ),
+                child: Row(
+                  children: [
+                    Container(
+                      padding: const EdgeInsets.all(8),
+                      decoration: BoxDecoration(
+                        color: cs.primaryContainer,
+                        borderRadius: BorderRadius.circular(8),
+                      ),
+                      child: Icon(
+                        Icons.calculate_outlined,
+                        size: 20,
+                        color: cs.onPrimaryContainer,
+                      ),
+                    ),
+                    const SizedBox(width: 12),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            'System Design Capacity & QPS Planner',
+                            style: TextStyle(
+                              fontSize: 13,
+                              fontWeight: FontWeight.bold,
+                              color: cs.onSurface,
+                            ),
+                          ),
+                          Text(
+                            'Estimate write/read QPS, ingress/egress GB/s, 80/20 cache sizing, and compute fleet nodes',
                             style: TextStyle(
                               fontSize: 11,
                               color: cs.onSurfaceVariant,
@@ -502,7 +582,7 @@ class MasteryAnalyticsView extends StatelessWidget {
                   child: Column(
                     children: [
                       Text(
-                        'SkillForge v1.0.0+1 (Build 1)',
+                        'SkillForge v${AppConstants.appVersion} (Build ${AppConstants.buildNumber})',
                         style: TextStyle(
                           fontSize: 11,
                           color: cs.onSurfaceVariant,

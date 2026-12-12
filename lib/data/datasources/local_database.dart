@@ -177,6 +177,24 @@ class AppDatabase {
         createdAt TEXT
       )
     ''');
+
+    await db.execute('''
+      CREATE TABLE IF NOT EXISTS capacity_scenarios (
+        id TEXT PRIMARY KEY,
+        title TEXT,
+        category TEXT,
+        dauMillions REAL,
+        writesPerUserPerDay REAL,
+        readWriteRatio INTEGER,
+        payloadSizeKb REAL,
+        peakMultiplier REAL,
+        retentionYears INTEGER,
+        replicationFactor INTEGER,
+        nodeRpsCapacity INTEGER,
+        isPreset INTEGER,
+        createdAt TEXT
+      )
+    ''');
   }
 
   Future<void> _seedInitialData(Database db) async {

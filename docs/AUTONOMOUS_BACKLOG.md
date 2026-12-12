@@ -12,7 +12,7 @@ This backlog defines 25 granular, production-ready daily engineering sprints for
   - 52-week activity contribution matrix displaying daily completed lessons, sandbox executions, and SM-2 flashcard reviews with 4 levels of emerald intensity.
 - [x] **Sprint 3: Custom Regex & JSON Schema Live Tester**
   - Integrated validator in Code Sandbox testing regex match captures and structured JSON Schema constrained decoding models.
-- [ ] **Sprint 4: System Design Capacity & QPS Back-of-the-Envelope Calculator**
+- [x] **Sprint 4: System Design Capacity & QPS Back-of-the-Envelope Calculator**
   - Interactive sizing tool estimating write/read QPS, network ingress/egress bandwidth (GB/s), cache storage (80/20 rule), and server fleet node counts.
 - [ ] **Sprint 5: Verified PDF Certificate Generator with QR Verification Hash**
   - Client-side cryptographic digital certificate export engine embedding HMAC-SHA256 signature and verification URI.
