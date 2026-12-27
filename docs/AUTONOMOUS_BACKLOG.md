@@ -14,7 +14,7 @@ This backlog defines 25 granular, production-ready daily engineering sprints for
   - Integrated validator in Code Sandbox testing regex match captures and structured JSON Schema constrained decoding models.
 - [x] **Sprint 4: System Design Capacity & QPS Back-of-the-Envelope Calculator**
   - Interactive sizing tool estimating write/read QPS, network ingress/egress bandwidth (GB/s), cache storage (80/20 rule), and server fleet node counts.
-- [ ] **Sprint 5: Verified PDF Certificate Generator with QR Verification Hash**
+- [x] **Sprint 5: Verified PDF Certificate Generator with QR Verification Hash**
   - Client-side cryptographic digital certificate export engine embedding HMAC-SHA256 signature and verification URI.
 - [ ] **Sprint 6: AST Abstract Syntax Tree Interactive Node Explorer**
   - Tree-graph visualization of Dart syntax nodes (CompilationUnit, ClassDeclaration, MethodDeclaration, ExpressionStatement) with drill-down inspector.

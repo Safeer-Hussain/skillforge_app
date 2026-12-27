@@ -1,7 +1,7 @@
 class AppConstants {
   static const String appName = 'SkillForge';
-  static const String appVersion = '1.0.2+3';
-  static const String buildNumber = '3';
+  static const String appVersion = '1.0.3+4';
+  static const String buildNumber = '4';
 
   // Platform Channels
   static const String sandboxMethodChannel =

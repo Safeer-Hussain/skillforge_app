@@ -195,6 +195,23 @@ class AppDatabase {
         createdAt TEXT
       )
     ''');
+
+    await db.execute('''
+      CREATE TABLE IF NOT EXISTS certificates (
+        id TEXT PRIMARY KEY,
+        recipientName TEXT,
+        trackTitle TEXT,
+        difficulty TEXT,
+        scorePercent INTEGER,
+        xpEarned INTEGER,
+        issuedAt TEXT,
+        hmacSignature TEXT,
+        verificationUri TEXT,
+        pdfFilePath TEXT,
+        isPreset INTEGER,
+        issuerName TEXT
+      )
+    ''');
   }
 
   Future<void> _seedInitialData(Database db) async {

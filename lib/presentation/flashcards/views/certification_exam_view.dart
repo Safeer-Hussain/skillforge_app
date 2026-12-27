@@ -4,6 +4,8 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../cubit/flashcard_sm2_cubit.dart';
 import '../cubit/flashcard_sm2_state.dart';
+import '../../certificates/cubit/certificate_cubit.dart';
+import '../../certificates/views/certificate_generator_view.dart';
 import '../../../core/utils/app_feedback.dart';
 
 class CertificationExamView extends StatelessWidget {
@@ -457,6 +459,37 @@ class CertificationExamView extends StatelessWidget {
                         context,
                         'Certificate hash copied to clipboard.',
                       );
+                    },
+                  ),
+                  const SizedBox(height: 10),
+                  FilledButton.icon(
+                    style: FilledButton.styleFrom(
+                      backgroundColor: cs.secondary,
+                      foregroundColor: cs.onSecondary,
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(8),
+                      ),
+                    ),
+                    icon: const Icon(Icons.picture_as_pdf_outlined, size: 16),
+                    label: const Text('Generate Verified PDF Certificate'),
+                    onPressed: () async {
+                      final certCubit = context.read<CertificateCubit>();
+                      final scorePct =
+                          ((exam.score / exam.totalQuestions) * 100).round();
+                      await certCubit.issueCertificate(
+                        recipientName: 'Safeer Hussain',
+                        trackTitle: 'SkillForge Architectural Certification',
+                        difficulty: 'Staff/Principal',
+                        scorePercent: scorePct,
+                        xpEarned: 500,
+                      );
+                      if (context.mounted) {
+                        Navigator.of(context).push(
+                          MaterialPageRoute(
+                            builder: (_) => const CertificateGeneratorView(),
+                          ),
+                        );
+                      }
                     },
                   ),
                 ],

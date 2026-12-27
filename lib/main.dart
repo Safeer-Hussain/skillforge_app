@@ -15,6 +15,7 @@ import 'presentation/complexity/cubit/complexity_cubit.dart';
 import 'presentation/heatmap/cubit/study_heatmap_cubit.dart';
 import 'presentation/validator/cubit/regex_json_cubit.dart';
 import 'presentation/capacity/cubit/capacity_cubit.dart';
+import 'presentation/certificates/cubit/certificate_cubit.dart';
 import 'presentation/splash/splash_view.dart';
 
 void main() {
@@ -72,6 +73,9 @@ class SkillForgeApp extends StatelessWidget {
         ),
         BlocProvider<CapacityCubit>(
           create: (_) => CapacityCubit(repository: sl()),
+        ),
+        BlocProvider<CertificateCubit>(
+          create: (_) => CertificateCubit(repository: sl()),
         ),
       ],
       child: BlocBuilder<ThemeCubit, ThemeMode>(

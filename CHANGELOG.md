@@ -5,6 +5,22 @@ All notable changes to the SkillForge platform are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.0.3+4] - 2026-12-27
+
+### Added
+- **Verified PDF Certificate Generator with QR Verification Hash (Sprint 5)**:
+  - Pure-Dart FIPS 180-4 SHA-256 and RFC 2104 HMAC-SHA256 cryptographic signing and constant-time tamper verification engine (`CertificateCryptoEngine`).
+  - Pure-Dart ISO/IEC 18004 QR Code encoder (`QrCodeEncoder`, Byte mode, Versions 1-10, ECC L/M, GF(256) Reed-Solomon error correction, optimal 4-rule mask selection) shared across on-screen preview and vector PDF rendering.
+  - Pure-Dart binary PDF 1.4 A4-landscape certificate generator (`CertificatePdfGenerator`) with exact 20-byte `xref` offsets, vector octagonal seal, metric cards, wrapped HMAC-SHA256 digest, verification URI, metadata info dictionary, and embedded vector QR code.
+  - Offline-first SQLite `certificates` table and `CertificateRepository` seeded with two authenticated credentials and supporting custom issuance, PDF export, and deletion.
+  - `CertificateCubit` and adaptive `CertificateGeneratorView` with dark/light theme-aware `QrCodeWidget`, `assets/images/certificate_seal.png` branding, inline-validated issuance and integrity-verification modal sheets, unique `heroTag: 'fab_certificate_issue'`, and `800x360` dual-pane landscape layout.
+  - Integrated direct launcher card in `MasteryAnalyticsView` and "Generate Verified PDF Certificate" action upon passing `CertificationExamView`.
+
+### Changed
+- Incremented platform version to `1.0.3+4` and synchronized in-app build constants.
+
+---
+
 ## [1.0.2+3] - 2026-12-12
 
 ### Added

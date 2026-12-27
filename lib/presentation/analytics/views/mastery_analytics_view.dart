@@ -8,6 +8,7 @@ import '../../settings/widgets/recruiter_debug_drawer.dart';
 import '../../complexity/views/complexity_visualizer_view.dart';
 import '../../heatmap/views/study_heatmap_view.dart';
 import '../../capacity/views/capacity_calculator_view.dart';
+import '../../certificates/views/certificate_generator_view.dart';
 import '../../../injection.dart';
 import '../../../data/datasources/preferences_service.dart';
 import '../../../core/utils/app_feedback.dart';
@@ -330,6 +331,67 @@ class MasteryAnalyticsView extends StatelessWidget {
                           ),
                           Text(
                             'Estimate write/read QPS, ingress/egress GB/s, 80/20 cache sizing, and compute fleet nodes',
+                            style: TextStyle(
+                              fontSize: 11,
+                              color: cs.onSurfaceVariant,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                    Icon(Icons.arrow_forward_ios, size: 14, color: cs.primary),
+                  ],
+                ),
+              ),
+            ),
+            const SizedBox(height: 10),
+
+            // Verified PDF Certificate Generator Banner (Sprint 5)
+            InkWell(
+              borderRadius: BorderRadius.circular(12),
+              onTap: () {
+                Navigator.of(context).push(
+                  MaterialPageRoute(
+                    builder: (_) => const CertificateGeneratorView(),
+                  ),
+                );
+              },
+              child: Container(
+                padding: const EdgeInsets.all(12),
+                decoration: BoxDecoration(
+                  color: cs.surfaceContainer,
+                  borderRadius: BorderRadius.circular(12),
+                  border: Border.all(color: cs.primary.withValues(alpha: 0.5)),
+                ),
+                child: Row(
+                  children: [
+                    Container(
+                      padding: const EdgeInsets.all(8),
+                      decoration: BoxDecoration(
+                        color: cs.primaryContainer,
+                        borderRadius: BorderRadius.circular(8),
+                      ),
+                      child: Icon(
+                        Icons.workspace_premium_outlined,
+                        size: 20,
+                        color: cs.onPrimaryContainer,
+                      ),
+                    ),
+                    const SizedBox(width: 12),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            'Verified PDF Certificate Generator',
+                            style: TextStyle(
+                              fontSize: 13,
+                              fontWeight: FontWeight.bold,
+                              color: cs.onSurface,
+                            ),
+                          ),
+                          Text(
+                            'Sign credentials with HMAC-SHA256, embed scannable QR hashes, and export vector PDF 1.4',
                             style: TextStyle(
                               fontSize: 11,
                               color: cs.onSurfaceVariant,
